@@ -6,3 +6,21 @@
 @media(prefers-reduced-motion:no-preference){button,a{transition:background .15s,filter .15s}.recipe-card{transition:border-color .15s}}
 .status{display:inline-block;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
 @media(max-width:650px){input,select,textarea,.quantities input,.meal-slot select,.meal-slot input{font-size:16px}.status{max-width:145px}.grocery-links a{min-height:44px;display:flex;align-items:center}}
+/* Phone layout: keep content clear of iOS status/home areas and provide
+   reachable, generously sized navigation. Desktop navigation is unchanged. */
+:root{--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:650px){
+ .sidebar{padding:calc(10px + var(--safe-top)) 18px 10px;min-height:calc(54px + var(--safe-top))}
+ .brand{font-size:30px;min-height:34px}
+ .sidebar nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:0;padding:7px max(6px,env(safe-area-inset-right,0px)) calc(7px + var(--safe-bottom)) max(6px,env(safe-area-inset-left,0px));background:var(--bg);border-top:1px solid var(--line);overflow:visible;z-index:30}
+ .sidebar nav a{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-width:0;min-height:72px;padding:7px 3px;border-radius:10px;font-size:13px;line-height:1.15;font-weight:600;text-align:center;white-space:normal}
+ .sidebar nav a span{display:block;width:24px;font-size:24px;line-height:24px}
+ .workspace{padding-bottom:calc(96px + var(--safe-bottom))}
+ .stepper{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;border-bottom:0;margin-bottom:24px}
+ .stepper button{display:flex;align-items:center;justify-content:flex-start;min-width:0;min-height:52px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:13px;line-height:1.25;text-align:left;white-space:normal}
+ .stepper button.active{border:1px solid var(--sage);background:var(--raised)}
+ .stepper button span{width:25px;height:25px;flex:0 0 25px;margin-right:9px;font-size:12px}
+ .topbar{padding-inline:18px}.status{font-size:10px}
+ #toast{bottom:calc(104px + var(--safe-bottom))}
+}
