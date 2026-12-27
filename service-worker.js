@@ -1,6 +1,6 @@
 /* Bump VERSION whenever any app-shell file changes. Keep old caches until the
    user accepts the waiting update. Never cache cloud, recipe, or grocery data. */
-const VERSION='1.0.2';
+const VERSION='1.0.3';
 const CACHE=`harvest-shell-${VERSION}`;
 const SHELL=['./','./index.html','./app.js','./core.mjs','./recipes.mjs','./sync.mjs','./config.mjs','./styles.css','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'];
 const urls=SHELL.map(path=>new URL(path,self.registration.scope).href);

@@ -20,13 +20,15 @@ The included `config.mjs` points to the Harvest Supabase project. It contains on
 
 1. On your device open **Our household**, sign in, and choose **Create our household**. This uploads your local plans and custom recipes to the private database.
 2. Send the displayed invite code privately to your spouse. Do not commit it to GitHub.
-3. She installs the same app, signs in with her own account, pastes the invite code and joins. Joining downloads a local backup first, then replaces that device's meal data with the household's.
-4. A previously enrolled device can use **Open my existing household** after signing in. This also backs up and replaces its local meal data.
+3. She installs the same app, signs in with her own account, pastes the invite code and joins. Joining first saves a local recovery copy, then replaces that device's meal data with the household's. Export the recovery copy from Settings whenever you want a separate file.
+4. A previously enrolled device can use **Open my existing household** after signing in. This also saves a local recovery copy and replaces its local meal data.
 5. Leave both apps open and online to see edits arrive, normally within about 6 seconds. Offline edits wait locally. Separate edits are merged; overlapping fields require a choice under **Our household**.
 
 The household is limited to two accounts. The owner can replace an unused invite; this does not remove an existing member. Signing out disconnects a device and keeps its local copy. There is no in-app member removal or account deletion in v1; the project owner administers those in Supabase. Export before administrative changes.
 
 Email signup and password recovery are disabled in the default UI. Supabase's built-in email service is restricted to project-team recipients and is unsuitable for general household onboarding. Password loss requires the project administrator to assist using Supabase's supported recovery options. To add email flows later, configure custom SMTP, redirects, and a complete tested recovery screen before enabling `EMAIL_SIGNUP_ENABLED`. Do not disable email confirmation globally as a shortcut. See [Supabase SMTP documentation](https://supabase.com/docs/guides/auth/auth-smtp).
+
+Both phones may alternatively sign into the same Harvest account. Create the household once; on the second phone choose **Open my existing household**. No invite is needed when both phones use the same login.
 
 ## What stays private
 
@@ -72,7 +74,7 @@ Set repository **Settings → Pages → Deploy from a branch → main → / (roo
 1. Back up your household data. Change the source locally and run syntax, functional, offline and synchronization checks appropriate to the change.
 2. Bump `VERSION` in `service-worker.js` for **every app-shell change**, including recipe/config/CSS changes. Keep cache names under `harvest-shell-`. Update visible version labels and package metadata too.
 3. Publish the changed files to `main`. GitHub Pages rebuilds at the same address.
-4. Each device opens online. A new worker caches the complete shell and waits. Harvest shows **A new version is ready**. **Update & reload** exports a backup, activates the cached update, and reloads.
+4. Each device opens online. A new worker caches the complete shell and waits. Harvest shows **A new version is ready**. **Update & reload** saves a local recovery copy, activates the cached update, and reloads. Separate JSON downloads happen only when you explicitly choose an export button for these flows.
 5. The update deletes only old app-shell caches, never localStorage. Schema changes need explicit migrations and backward-compatibility planning; do not silently change the schema or remove recipe IDs in a future release.
 
 The worker never caches external grocery, recipe or authenticated API requests. All app-shell files are cached together; navigation uses that installed shell. Updates are explicit to avoid swapping code while someone is editing. Browsers can delay update checks and one device can stay on an older version until online. New household features must remain compatible with old clients or require a schema migration.
